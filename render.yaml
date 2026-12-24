@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: autopoll-law-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: CHANNEL_ID
+        sync: false
+      - key: POST_INTERVAL_MINUTES
+        value: "40"
+      - key: POLL_TYPE
+        value: "quiz"
+      - key: LOOP_WHEN_DONE
+        value: "false"
